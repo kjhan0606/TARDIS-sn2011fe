@@ -1,0 +1,55 @@
+# TARDIS configuration for SN 2011fe at B-maximum
+# Time since explosion: 19 days (Nugent et al. 2011)
+# Luminosity: log L ~ 43.0 erg/s (Pereira et al. 2013)
+#
+# 3-zone stratified composition model:
+#   Core  (v_inner -> 12000 km/s): Fe-rich (IGE)
+#   Wall  (12000 -> 18000 km/s):  Si-rich (IME)
+#   Outer (18000 -> 25000 km/s):  O-rich (unburned)
+
+tardis_config_version: v1.0
+
+supernova:
+    luminosity_requested: 9.44 log_lsun
+    time_explosion: 19 day
+
+atom_data: /home/kjhan/kurucz_cd23_chianti_H_He.h5
+
+model:
+    structure:
+        type: specific
+        velocity:
+            start: 1.0e4 km/s
+            stop: 2.5e4 km/s
+            num: 30
+        density:
+            type: exponential
+            time_0: 1 day
+            rho_0: 1.0e-10 g/cm^3
+            v_0: 1.0e4 km/s
+    abundances:
+        type: custom_analytical
+
+plasma:
+    ionization: nebular
+    excitation: dilute-lte
+    radiative_rates_type: dilute-blackbody
+    line_interaction_type: macroatom
+
+montecarlo:
+    seed: 23111963
+    no_of_packets: 1.0e+5
+    iterations: 20
+    last_no_of_packets: 5.0e+5
+    no_of_virtual_packets: 10
+    convergence_strategy:
+        type: damped
+        damping_constant: 0.5
+        threshold: 0.05
+        lock_t_inner_cycles: 1
+        t_inner_update_exponent: -0.5
+
+spectrum:
+    start: 500 angstrom
+    stop: 20000 angstrom
+    num: 10000
